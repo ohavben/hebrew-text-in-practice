@@ -30,7 +30,7 @@ yours does, please open an issue.
 4. In JavaScript, `\b` and `\w` know nothing of Hebrew; in Python, `\w` stops at every point. ([§4.1](#41-word-characters-and-word-boundaries))
 5. A zero from a Hebrew search is not an answer until the same search finds something you know is there. ([§4.3](#43-a-zero-is-not-an-answer))
 6. List the matched words before you trust a count: Hebrew without its points is full of homographs. ([§4.4](#44-homographs-look-at-the-tokens))
-7. Isolate every run of the other direction (`<bdi>`, `dir="auto"`, the isolate characters U+2066–U+2069): a neutral at the edge of the run moves otherwise. ([§6](#6-direction-the-bidi-algorithm-in-practice))
+7. Isolate every run of the other direction (`<bdi>`, `dir="auto"`, the isolate characters U+2066–U+2069): a neutral at the edge of the run moves otherwise. In a terminal, the override and a mark instead. ([§6](#6-direction-the-bidi-algorithm-in-practice), [§7.4](#74-terminals))
 8. Name a font that has the te'amim first in `font-family`, and make sure it is there (installed, or served as a web font): otherwise the browser draws empty boxes or changes font in the middle of a word, depending on the system's font configuration. `lang="he"` alone prevented neither. ([§8](#8-fonts))
 9. Scan Hebrew you received from elsewhere for invisible characters: format characters (category Cf), control characters other than tab and newline (NUL among them), the separators U+2028 and U+2029, and any space other than the ordinary one. ([§9.1](#91-invisible-characters-inside-words))
 10. In an AI agent's tool call, a backslash-u sequence can reach the tool as the character it names: build such characters at run time. ([§9.2](#92-ai-agents-escapes-in-tool-calls))
@@ -557,6 +557,22 @@ applies.
 **[practice]** Many terminal emulators do not implement the bidi algorithm at all, and those that do differ.
 Hebrew copied out of a terminal program can arrive in visual order: each line reversed, brackets swapped. Read Hebrew
 in a browser or a webview; in the terminal, keep it short, or show code points.
+
+**[record]** Measured in November 2026: Konsole 26.08.3 lays out each line itself, with a left-to-right base on every
+line, and does not mirror brackets; Alacritty 0.17.0 and the terminal of VS Code 1.146.0 (its xterm.js, run in a
+browser) draw the characters in the order they are written, so Hebrew stored in logical order reads reversed there.
+
+**[record]** A program that lays Hebrew out itself, in visual order (6.6), has to keep Konsole from laying it out again
+(6.7). Wrapping the line in a LEFT-TO-RIGHT OVERRIDE (U+202D) and a POP DIRECTIONAL FORMATTING (U+202C) does that,
+except at the first column: an override written there is not applied by Konsole, is dropped by tmux 3.6, and gets a
+column of its own in xterm.js. Written after the line's first character, the override leaves that character outside it,
+and when the character is a Hebrew letter, Konsole draws it at the line's other end. A LEFT-TO-RIGHT MARK (U+200E)
+between that character and the override keeps it first: measured with unpointed letters, in Konsole's default bidi
+settings.
+
+**[record]** In these four terminals the override, the pop and the marks took no column after a line's first column. The
+isolates did not: xterm.js gave LRI, RLI and PDI a column each, wherever they stood. **[practice]** In a terminal, use
+the override and the mark, not the isolates: the reverse of 6.4's advice for documents.
 
 ### 7.5 PDF
 
