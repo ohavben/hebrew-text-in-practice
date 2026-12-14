@@ -523,7 +523,7 @@ between the two Hebrew words, takes their direction and joins them in one right-
 
 ### 7.1 HTML
 
-**[run]** [`examples/07_html/`](examples/07_html/) (the pages and their screenshots)
+**[run]** [`examples/07_html/`](https://github.com/ohavben/hebrew-text-in-practice/tree/main/examples/07_html) (the pages and their screenshots)
 
 - One element gets one direction. A paragraph that holds a Hebrew sentence and an English sentence puts one of the
   two sentence-final periods on the wrong side. Give each block its own direction (`dir="auto"` per element), or use

@@ -37,7 +37,7 @@ version is expected to do:
   1.0.16 and 1.0.17). Every other check of `06_bidi.py` and `measure_layout.py` passed with all three.
 
 `bash run_all.sh` runs every script except `07_html/make_pages.py` (it rewrites the committed pages and screenshots:
-run it by hand) and writes each output to [`outputs/`](outputs/), over the published one: in a git clone,
+run it by hand) and writes each output to [`outputs/`](https://github.com/ohavben/hebrew-text-in-practice/tree/main/examples/outputs), over the published one: in a git clone,
 `git diff outputs/` shows what came out differently on your system, and `git checkout outputs/` restores ours. Each
 line ends with the script's own count of checks, and the last line adds them up. A script whose tool is missing is
 skipped with a `skip` line, and its published output stays in place. Add the path of a morphhb `wlc` folder to
