@@ -1,8 +1,19 @@
-# GitHub Pages: this site's address, and the picture a link to it shows when it is shared
+# GitHub Pages: what this site is called, its address, and the picture a link to it shows when it is shared.
+# What each line is for: _layouts/default.html in long-term-memory-structure/theory, from where the page takes its look.
+title: "Hebrew Text in Practice: nikud, bidi, fonts, search"
+site_name: "Hebrew Text in Practice"
+description: "Rendering, searching and processing Hebrew with nikud and te'amim: what went wrong for us, and what was measured, with scripts you can run."
+work_type: TechArticle
+# person_is is left out: the page carries a byline of its own, and the foot says only "Published by".
+plugins: [jekyll-sitemap]
 remote_theme: long-term-memory-structure/theory
 url: https://hebrew.ltms.sh
 baseurl: ""
 defaults:
+  - scope:
+      path: "examples/07_html"
+    values:
+      sitemap: false
   - scope:
       path: ""
     values:
